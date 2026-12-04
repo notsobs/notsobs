@@ -2,126 +2,93 @@
   <img src="assets/header.svg" alt="Hey, I'm Omar. Blue team, detection engineering, home lab." width="100%">
 </p>
 
-I'm a university student learning cybersecurity the hands-on way: I build a small lab, attack it on purpose, and then try to catch myself in the logs. Kali on one side, an Ubuntu server on the other, and a lot of time spent figuring out why something didn't show up where I expected.
-
-I'm drawn to the defensive side. Running the attack takes five minutes. Understanding what it leaves behind, and writing a detection that's actually useful, is the part I keep coming back to.
+I'm a university student learning cybersecurity the hands-on way: I attack my own lab on purpose, then try to catch myself in the logs. The defensive side is what I care about most: understanding what an attack leaves behind and writing detections that are actually useful.
 
 **Right now I'm:**
-- 🛡️ working through a 10-project blue team roadmap, from a SOC monitoring lab to a ransomware recovery drill
-- 🔁 rebuilding my lab in VMware after moving off VirtualBox
-- 📖 getting better at the boring-but-important part: testing normal activity, so my detections don't cry wolf
+- 🛡️ working through a [10-project blue team roadmap](#-blue-team-roadmap)
+- 🔁 rebuilding my lab in VMware
+- 📖 learning to test normal activity, so my detections don't cry wolf
 
-## My lab
-
-Every project here starts in the same isolated network. This is roughly how the pieces fit together:
+## 🧪 My lab
 
 ```mermaid
 flowchart LR
-    K["🐉 Kali<br/>attacker VM"] -- "scans, floods,<br/>brute force" --> U["🐧 Ubuntu Server<br/>target"]
-    U --> S["Suricata<br/>network alerts"]
-    U --> A["auth.log · Apache<br/>· iptables"]
-    S --> D["Splunk · Elastic<br/>search & alerts"]
-    A --> D
-    D --> T["My Python tools<br/>analyze & enrich"]
-    T --> R["📝 Write-ups<br/>what worked, what didn't"]
+    K["🐉 Kali<br/>attacker"] -- "scans, floods,<br/>brute force" --> U["🐧 Ubuntu<br/>target"]
+    U --> S["Suricata · auth.log<br/>· Apache"]
+    S --> D["Splunk · Elastic"]
+    D --> T["My Python tools"]
 ```
 
-## Things I've built
+## 🧰 Featured projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🧰 [Alert Enrichment Automation](https://github.com/notsobs/alert-enrichment-automation)
-![Intermediate](https://img.shields.io/badge/level-intermediate-F59E0B?style=flat-square) ![Python](https://img.shields.io/badge/Python-tool-3776AB?style=flat-square)
-
-Turns a pile of raw alerts into a few investigation cases, each with context, an explained severity and suggested next steps. It proposes containment but never runs it.
-
-*10 alerts → 6 cases · 59 tests · zero dependencies*
+**[Alert Enrichment Automation](https://github.com/notsobs/alert-enrichment-automation)**<br/>
+Turns raw alerts into investigation cases with context, an explained severity and response steps a person approves.<br/>
+<sub>Python · 59 tests · no dependencies</sub>
 
 </td>
 <td width="50%" valign="top">
 
-### 🔍 [CI/CD Pipeline Security Auditor](https://github.com/notsobs/ci-cd-pipeline-security-auditor)
-![Intermediate](https://img.shields.io/badge/level-intermediate-F59E0B?style=flat-square) ![Python](https://img.shields.io/badge/Python-tool-3776AB?style=flat-square)
-
-Checks GitHub Actions workflows for suspected secrets, unpinned actions, unsafe shell inputs and risky permissions. It runs in CI too, so it checks itself on every push.
-
-*YAML parsing · security rules · automated tests*
+**[CI/CD Pipeline Security Auditor](https://github.com/notsobs/ci-cd-pipeline-security-auditor)**<br/>
+Scans GitHub Actions workflows for leaked secrets, unpinned actions and risky permissions, and runs in CI on every push.<br/>
+<sub>Python · YAML · GitHub Actions</sub>
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 🚨 [Network IDS Rules with Suricata](https://github.com/notsobs/IDS-Suricata)
-![Beginner–Intermediate](https://img.shields.io/badge/level-beginner--intermediate-0D9488?style=flat-square) ![Suricata](https://img.shields.io/badge/Suricata-lab-EE3224?style=flat-square)
-
-Ten custom signatures for floods (SYN, UDP, ICMP) and stealth scans (FIN, Xmas, NULL), each tested from Kali with `hping3` and `nmap`.
-
-*packet inspection · TCP flags · thresholds vs. exact matches*
+**[Network IDS Rules with Suricata](https://github.com/notsobs/IDS-Suricata)**<br/>
+Ten custom signatures for floods and stealth scans, each tested from Kali with hping3 and nmap.<br/>
+<sub>Suricata · TCP/IP · packet inspection</sub>
 
 </td>
 <td width="50%" valign="top">
 
-### 🐍 [Custom SSH IDS](https://github.com/notsobs/Custom-IDS)
-![Beginner–Intermediate](https://img.shields.io/badge/level-beginner--intermediate-0D9488?style=flat-square) ![Python](https://img.shields.io/badge/Python-tool-3776AB?style=flat-square)
-
-My own SSH log analyzer: I took the logic from my Splunk lab and rebuilt it in Python. It counts failures in a sliding window and flags a later success from the same IP.
-
-*regex · log parsing · event correlation*
+**[Custom SSH IDS](https://github.com/notsobs/Custom-IDS)**<br/>
+My SSH log analyzer: sliding-window failure counts plus a flag when that IP later logs in.<br/>
+<sub>Python · regex · event correlation</sub>
 
 </td>
 </tr>
 </table>
 
-### 🧪 Detection labs
+More labs: [SSH brute force in Splunk](https://github.com/notsobs/SSH-bruteforce-detection) · [Port scans in Elastic](https://github.com/notsobs/port-scan-detection) · [Web attacks on DVWA](https://github.com/notsobs/Web-Attacks-Detection)
 
-| Lab | What I followed into the logs | The lesson I took away |
-| --- | --- | --- |
-| [SSH Brute-Force Detection](https://github.com/notsobs/SSH-bruteforce-detection) | Password guessing, into Splunk | A failure count is noise; failures *plus* a success is a lead |
-| [Port Scan Detection](https://github.com/notsobs/port-scan-detection) | An Nmap scan, through iptables, Filebeat and Kibana | One source touching ~1,000 ports is easy to see; slow scans aren't |
-| [Web Attack Detection](https://github.com/notsobs/Web-Attacks-Detection) | SQLi, XSS and LFI against DVWA, into Apache logs | If the payload is in the POST body, the access log never saw it |
+## 🗺️ Blue team roadmap
 
-## Blue team roadmap
+✅ Alert Enrichment Automation &nbsp;→&nbsp; 🔜 SOC Monitoring Lab &nbsp;→&nbsp; ⬜ 8 more
 
-My plan for the next stretch. Each project builds on the lab above, and I tick them off as they're finished and documented.
+<details>
+<summary>See the full plan</summary>
 
 | | Project | Focus |
 | :-: | --- | --- |
 | ✅ | [Alert Enrichment Automation](https://github.com/notsobs/alert-enrichment-automation) | Dedup, context and safe response proposals |
-| 🔜 | Centralized SOC Monitoring Lab | Ubuntu and Windows logs in one Splunk, with health checks |
-| ⬜ | Windows Endpoint Detection | Sysmon and PowerShell telemetry, five tested rules |
-| ⬜ | Identity Attack Detection | Password spraying and failure-then-success, done properly |
-| ⬜ | Network Threat Investigation | Suricata plus packet captures, end to end |
-| ⬜ | Phishing Email Triage | Offline `.eml` analysis and a report generator |
-| ⬜ | Incident Response Case | One scenario, from alert to verified recovery |
-| ⬜ | Tested Detection Rules | Sigma rules with fixtures and CI |
-| ⬜ | Vulnerability Hardening | Find, fix and retest three real weaknesses |
-| ⬜ | Ransomware Recovery Drill | A safe simulator, detection and a timed restore |
+| 🔜 | SOC Monitoring Lab | Ubuntu and Windows logs in one Splunk |
+| ⬜ | Windows Endpoint Detection | Sysmon and PowerShell, five tested rules |
+| ⬜ | Identity Attack Detection | Password spraying, failure-then-success |
+| ⬜ | Network Threat Investigation | Suricata plus packet captures |
+| ⬜ | Phishing Email Triage | Offline `.eml` analysis |
+| ⬜ | Incident Response Case | One scenario, alert to recovery |
+| ⬜ | Tested Detection Rules | Sigma rules with CI |
+| ⬜ | Vulnerability Hardening | Find, fix and retest |
+| ⬜ | Ransomware Recovery Drill | Safe simulation and timed restore |
 
-## Things I use
+</details>
+
+## 🔧 Tools
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![Kali Linux](https://img.shields.io/badge/Kali-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![Suricata](https://img.shields.io/badge/Suricata-EE3224?style=for-the-badge&logo=suricata&logoColor=white)
 ![Splunk](https://img.shields.io/badge/Splunk-000000?style=for-the-badge&logo=splunk&logoColor=white)
 ![Elasticsearch](https://img.shields.io/badge/Elastic-005571?style=for-the-badge&logo=elasticsearch&logoColor=white)
-![Nmap](https://img.shields.io/badge/Nmap-0E83CD?style=for-the-badge)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 ![VMware](https://img.shields.io/badge/VMware-607078?style=for-the-badge&logo=vmware&logoColor=white)
 
-## How I write things up
-
-Every repo follows the same pattern, because it's the part I learn the most from:
-
-1. **Setup**: what the lab looked like, so you could rebuild it.
-2. **What I tried**: the actual commands and queries.
-3. **What showed up**: the evidence, not just "it worked."
-4. **What it misses**: the limits and the false positives I found.
-
-These repos are my working notes as much as a portfolio. If you're learning this stuff too, or you spot something I got wrong, I'd love to hear from you.
-
-📫 **smadiomar2004@gmail.com**
+Learning this stuff too, or spotted something I got wrong? I'd love to hear from you: 📫 **smadiomar2004@gmail.com**
