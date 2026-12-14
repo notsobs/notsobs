@@ -27,9 +27,7 @@
 
   <!-- Left: who I am -->
   <text x="64" y="118" class="sans" font-size="54" font-weight="700" fill="#f4efe6">Hey, I'm Omar</text>
-  <text x="64" y="162" class="sans" font-size="22" fill="#f2a65a">Blue team · detection engineering · home lab</text>
-  <text x="64" y="214" class="sans" font-size="18" fill="#a9b8c7">I attack my own lab on purpose,</text>
-  <text x="64" y="240" class="sans" font-size="18" fill="#a9b8c7">then learn to spot it in the logs.</text>
+  <text x="64" y="162" class="sans" font-size="22" fill="#f2a65a">Blue team · detection engineering </text>
   <g class="mono" font-size="14" fill="#7fd6c2">
     <rect x="64" y="266" width="112" height="26" rx="13" fill="#7fd6c2" fill-opacity=".12"/>
     <text x="120" y="284" text-anchor="middle">Suricata</text>
