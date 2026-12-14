@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="t d">
   <title id="t">Hey, I'm Omar</title>
-  <desc id="d">Banner: Omar, blue team student. A terminal shows a Suricata alert being turned into cases.</desc>
+  <desc id="d">Banner: Omar, blue team and detection engineering. A terminal shows a Suricata alert being turned into investigation cases.</desc>
   <style>
     .sans { font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
     .mono { font-family: Consolas, "SFMono-Regular", Menlo, "Courier New", monospace; }
@@ -27,7 +27,9 @@
 
   <!-- Left: who I am -->
   <text x="64" y="118" class="sans" font-size="54" font-weight="700" fill="#f4efe6">Hey, I'm Omar</text>
-  <text x="64" y="162" class="sans" font-size="22" fill="#f2a65a">Blue team · detection engineering </text>
+  <text x="64" y="162" class="sans" font-size="20" fill="#f2a65a">Blue Team · Detection Engineering · Security Automation</text>
+  <text x="64" y="214" class="sans" font-size="18" fill="#a9b8c7">I build and test detections that turn raw alerts</text>
+  <text x="64" y="240" class="sans" font-size="18" fill="#a9b8c7">into clear, actionable investigations.</text>
   <g class="mono" font-size="14" fill="#7fd6c2">
     <rect x="64" y="266" width="112" height="26" rx="13" fill="#7fd6c2" fill-opacity=".12"/>
     <text x="120" y="284" text-anchor="middle">Suricata</text>
@@ -43,10 +45,10 @@
     <circle cx="22" cy="20" r="6" fill="#ee6a5f"/>
     <circle cx="42" cy="20" r="6" fill="#f5bd4f"/>
     <circle cx="62" cy="20" r="6" fill="#61c454"/>
-    <text x="270" y="25" text-anchor="middle" class="mono" font-size="13" fill="#5f7489">omar@lab: ~</text>
+    <text x="270" y="25" text-anchor="middle" class="mono" font-size="13" fill="#5f7489">omar@soc: ~</text>
     <g class="mono" font-size="15">
       <text x="22" y="66" class="line l1" fill="#e9eef3"><tspan fill="#f2a65a">$</tspan> tail -f /var/log/suricata/fast.log</text>
-      <text x="22" y="92" class="line l2" fill="#ee8a7f">[1:1000007] LAB TCP FIN scan</text>
+      <text x="22" y="92" class="line l2" fill="#ee8a7f">[1:1000007] TCP FIN scan detected</text>
       <text x="22" y="114" class="line l3" fill="#8fa3b6">  192.168.56.104 -&gt; 192.168.56.101:80</text>
       <text x="22" y="148" class="line l4" fill="#e9eef3"><tspan fill="#f2a65a">$</tspan> python enrich.py run --alerts today.json</text>
       <text x="22" y="174" class="line l5" fill="#7fd6c2">10 alerts -&gt; 6 cases, each with context</text>

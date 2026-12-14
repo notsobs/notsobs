@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" alt="Hey, I'm Omar. Blue team, detection engineering, home lab." width="100%">
+  <img src="assets/header.svg" alt="Hey, I'm Omar. Blue team, detection engineering, security automation." width="100%">
 </p>
 
 I'm a university student learning cybersecurity the hands-on way: I build a small lab, attack it on purpose, and then try to catch myself in the logs. Kali on one side, an Ubuntu server on the other, and a lot of time spent figuring out why something didn't show up where I expected.
