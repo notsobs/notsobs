@@ -30,7 +30,7 @@ flowchart LR
 
 <table>
 <tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
 
 ### 🧪 [Tested Detection Rules](https://github.com/notsobs/Detection-Rules-testing)
 ![Intermediate](https://img.shields.io/badge/level-intermediate-F59E0B?style=flat-square) ![Sigma](https://img.shields.io/badge/Sigma-rules-7C3AED?style=flat-square) ![Python](https://img.shields.io/badge/Python-tool-3776AB?style=flat-square)
@@ -40,8 +40,6 @@ Five Sigma rules for Windows and SSH, tested like code against synthetic attacks
 *5 rules · 34 labelled cases · 27 tests · runs in CI*
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### 🧰 [Alert Enrichment Automation](https://github.com/notsobs/alert-enrichment-automation)
@@ -52,6 +50,8 @@ Turns a pile of raw alerts into a few investigation cases, each with context, an
 *10 alerts → 6 cases · 59 tests · zero dependencies*
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 🔍 [CI/CD Pipeline Security Auditor](https://github.com/notsobs/ci-cd-pipeline-security-auditor)
@@ -62,8 +62,6 @@ Checks GitHub Actions workflows for suspected secrets, unpinned actions, unsafe 
 *YAML parsing · security rules · automated tests*
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### 🚨 [Network IDS Rules with Suricata](https://github.com/notsobs/IDS-Suricata)
@@ -74,6 +72,8 @@ Ten custom signatures for floods (SYN, UDP, ICMP) and stealth scans (FIN, Xmas, 
 *packet inspection · TCP flags · thresholds vs. exact matches*
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 🐍 [Custom SSH IDS](https://github.com/notsobs/Custom-IDS)
@@ -84,16 +84,40 @@ My own SSH log analyzer: I took the logic from my Splunk lab and rebuilt it in P
 *regex · log parsing · event correlation*
 
 </td>
+<td width="50%" valign="top">
+
+### 🔑 [SSH Brute-Force Detection](https://github.com/notsobs/SSH-bruteforce-detection)
+![Beginner–Intermediate](https://img.shields.io/badge/level-beginner--intermediate-0D9488?style=flat-square) ![Splunk](https://img.shields.io/badge/Splunk-lab-000000?style=flat-square)
+
+I guessed SSH passwords from Kali and followed the attempts into Splunk. The lesson: a failure count is noise, but failures *plus* a success is a lead.
+
+*Splunk searches · auth logs · Metasploit*
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📡 [Port Scan Detection](https://github.com/notsobs/port-scan-detection)
+![Beginner–Intermediate](https://img.shields.io/badge/level-beginner--intermediate-0D9488?style=flat-square) ![Elastic](https://img.shields.io/badge/Elastic-lab-005571?style=flat-square)
+
+I followed an Nmap scan through iptables, Filebeat and Kibana. The lesson: one source touching ~1,000 ports is easy to see, but slow scans aren't.
+
+*Nmap · iptables logs · Elasticsearch*
+
+</td>
+<td width="50%" valign="top">
+
+### 🌐 [Web Attack Detection](https://github.com/notsobs/Web-Attacks-Detection)
+![Beginner–Intermediate](https://img.shields.io/badge/level-beginner--intermediate-0D9488?style=flat-square) ![Splunk](https://img.shields.io/badge/Splunk-lab-000000?style=flat-square)
+
+I ran SQLi, XSS and LFI against DVWA and traced them into Apache logs. The lesson: if the payload is in the POST body, the access log never saw it.
+
+*DVWA · Apache logs · Splunk searches*
+
+</td>
 </tr>
 </table>
-
-### 🔬 Detection labs
-
-| Lab | What I followed into the logs | The lesson I took away |
-| --- | --- | --- |
-| [SSH Brute-Force Detection](https://github.com/notsobs/SSH-bruteforce-detection) | Password guessing, into Splunk | A failure count is noise; failures *plus* a success is a lead |
-| [Port Scan Detection](https://github.com/notsobs/port-scan-detection) | An Nmap scan, through iptables, Filebeat and Kibana | One source touching ~1,000 ports is easy to see; slow scans aren't |
-| [Web Attack Detection](https://github.com/notsobs/Web-Attacks-Detection) | SQLi, XSS and LFI against DVWA, into Apache logs | If the payload is in the POST body, the access log never saw it |
 
 ## Blue team roadmap
 
