@@ -30,6 +30,18 @@ flowchart LR
 
 <table>
 <tr>
+<td colspan="2" valign="top">
+
+### 🧪 [Tested Detection Rules](https://github.com/notsobs/Detection-Rules-testing)
+![Intermediate](https://img.shields.io/badge/level-intermediate-F59E0B?style=flat-square) ![Sigma](https://img.shields.io/badge/Sigma-rules-7C3AED?style=flat-square) ![Python](https://img.shields.io/badge/Python-tool-3776AB?style=flat-square)
+
+Five Sigma rules for Windows and SSH, tested like code against synthetic attacks and normal activity. The tests also break each rule on purpose to prove the examples would notice. Next step: running the queries in Splunk.
+
+*5 rules · 34 labelled cases · 27 tests · runs in CI*
+
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 🧰 [Alert Enrichment Automation](https://github.com/notsobs/alert-enrichment-automation)
@@ -75,7 +87,7 @@ My own SSH log analyzer: I took the logic from my Splunk lab and rebuilt it in P
 </tr>
 </table>
 
-### 🧪 Detection labs
+### 🔬 Detection labs
 
 | Lab | What I followed into the logs | The lesson I took away |
 | --- | --- | --- |
@@ -90,13 +102,13 @@ My plan for the next stretch. Each project builds on the lab above, and I tick t
 | | Project | Focus |
 | :-: | --- | --- |
 | ✅ | [Alert Enrichment Automation](https://github.com/notsobs/alert-enrichment-automation) | Dedup, context and safe response proposals |
+| ✅ | [Tested Detection Rules](https://github.com/notsobs/Detection-Rules-testing) | Sigma rules with fixtures and CI; Splunk check comes with the lab |
 | 🔜 | Centralized SOC Monitoring Lab | Ubuntu and Windows logs in one Splunk, with health checks |
 | ⬜ | Windows Endpoint Detection | Sysmon and PowerShell telemetry, five tested rules |
 | ⬜ | Identity Attack Detection | Password spraying and failure-then-success, done properly |
 | ⬜ | Network Threat Investigation | Suricata plus packet captures, end to end |
 | ⬜ | Phishing Email Triage | Offline `.eml` analysis and a report generator |
 | ⬜ | Incident Response Case | One scenario, from alert to verified recovery |
-| ⬜ | Tested Detection Rules | Sigma rules with fixtures and CI |
 | ⬜ | Vulnerability Hardening | Find, fix and retest three real weaknesses |
 | ⬜ | Ransomware Recovery Drill | A safe simulator, detection and a timed restore |
 
